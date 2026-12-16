@@ -117,13 +117,11 @@ test("drop, parser error, retry and progress", async ({ page }) => {
     Buffer.alloc(12000000, 32),
     Buffer.from("\n%%EOF\n"),
   ]);
-  await page
-    .locator("input[type=file]")
-    .setInputFiles({
-      name: "progress.pdf",
-      mimeType: "application/pdf",
-      buffer: large,
-    });
+  await page.locator("input[type=file]").setInputFiles({
+    name: "progress.pdf",
+    mimeType: "application/pdf",
+    buffer: large,
+  });
   await expect(page.getByRole("status")).toBeVisible();
   await shot(page, "03-progress");
   await expect(page.getByText("김테스트")).toBeVisible();
@@ -153,6 +151,7 @@ test("consent, missions, export, survey configuration, erase", async ({
 }) => {
   await missions(page);
   const link = page.getByRole("link", { name: /네이버폼/ });
+  if (process.env.EXPECT_SURVEY) expect(await link.count()).toBe(1);
   if (await link.count()) {
     const href = await link.getAttribute("href");
     expect(href).toMatch(

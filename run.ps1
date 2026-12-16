@@ -1,4 +1,4 @@
-param([ValidateSet('install','dev','build','test','e2e','preview')][string]$Task = 'dev')
+param([ValidateSet('install','dev','build','test','e2e','preview','evidence')][string]$Task = 'dev')
 $ErrorActionPreference = 'Stop'
 Set-Location -LiteralPath $PSScriptRoot
 if (-not (Get-Command node -ErrorAction SilentlyContinue)) { throw 'Install Node.js 24 with npm first.' }
