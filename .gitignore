@@ -29,3 +29,6 @@ docs/evidence/feedback/*
 !**/.gitkeep
 .DS_Store
 Thumbs.db
+.tools/
+FT-*.json
+*.jsonl
