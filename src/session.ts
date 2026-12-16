@@ -1,3 +1,4 @@
+export const version = "0.2.0-preview.1";
 export const steps = [
   "예제 파일 선택",
   "발견된 정보 확인",
@@ -42,7 +43,7 @@ export type Session = {
 };
 export function start(): Session {
   return {
-    version: "0.1.0",
+    version,
     code:
       "FT-" +
       crypto
@@ -88,7 +89,7 @@ export function summary(state: Session) {
 export function read<T>(key: string, fallback: T): T {
   try {
     return (
-      JSON.parse(sessionStorage.getItem("ft01-" + key) ?? "null") ?? fallback
+      JSON.parse(sessionStorage.getItem("ft02-" + key) ?? "null") ?? fallback
     );
   } catch {
     return fallback;
@@ -96,8 +97,8 @@ export function read<T>(key: string, fallback: T): T {
 }
 export function store(key: string, data: unknown) {
   try {
-    if (data) sessionStorage.setItem("ft01-" + key, JSON.stringify(data));
-    else sessionStorage.removeItem("ft01-" + key);
+    if (data) sessionStorage.setItem("ft02-" + key, JSON.stringify(data));
+    else sessionStorage.removeItem("ft02-" + key);
   } catch {
     /* Private browsing may restrict storage. State remains in memory. */
   }

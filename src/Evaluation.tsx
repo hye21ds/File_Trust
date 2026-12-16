@@ -9,7 +9,10 @@ export function Evaluation({
   end: () => void;
   mark: (p: Partial<Session>, step?: number) => void;
 }) {
-  const completed = state.done.filter(Boolean).length;
+  const activeSteps = survey ? steps : steps.slice(0, 7);
+  const completed = state.done
+    .slice(0, activeSteps.length)
+    .filter(Boolean).length;
   return (
     <section className="evaluation">
       <div className="row spread">
@@ -20,14 +23,17 @@ export function Evaluation({
           평가 종료
         </button>
       </div>
-      <p>실제 개인 파일은 사용하지 마세요. 제공된 예제 중 하나로 진행하세요.</p>
+      <p>
+        <strong>평가에서는 예제만 사용해요.</strong> 같은 탭에서 새로고침하면
+        예제 선택을 복원해요.
+      </p>
       <details open={completed === 0}>
         <summary>
-          미션 {completed} / 8　
-          {steps[state.done.indexOf(false)] ?? "모두 완료"}
+          미션 {completed} / {activeSteps.length}　
+          {activeSteps[state.done.indexOf(false)] ?? "모두 완료"}
         </summary>
         <ol>
-          {steps.map((item, i) => (
+          {activeSteps.map((item, i) => (
             <li key={i} className={state.done[i] ? "done" : ""}>
               {item}
               {state.done[i] && <Check aria-label="완료" />}
@@ -38,8 +44,8 @@ export function Evaluation({
       {state.done[6] && (
         <div className="finish">
           <p>
-            재검사를 마쳤어요. 설문에 위 익명 코드를 적어 주세요. 작업 시간은
-            재검사까지 {summary(state).elapsedSeconds}초입니다.
+            재검사를 마쳤어요. {survey && "설문에 위 익명 코드를 적어 주세요. "}
+            작업 시간은 재검사까지 {summary(state).elapsedSeconds}초입니다.
           </p>
           {survey ? (
             <div className="row">
@@ -70,7 +76,7 @@ export function Evaluation({
               )}
             </div>
           ) : (
-            <p>설문 주소가 설정되지 않았어요. 관리자에게 문의해 주세요.</p>
+            <p>이 미리보기는 여기까지예요. 외부 설문은 연결되지 않았어요.</p>
           )}
         </div>
       )}

@@ -9,11 +9,9 @@ import {
   FolderOpen,
   Image,
   FileText,
-  ArrowRight,
   Download,
   RefreshCw,
   X,
-  LoaderCircle,
   CheckCircle2,
   TriangleAlert,
   ChevronRight,
@@ -24,10 +22,16 @@ import { Evaluation } from "./Evaluation";
 import { Art } from "./Art";
 import { run } from "./client";
 import { download, read, store, start, update, type Session } from "./session";
-import { reasons, type Scan } from "./model";
+import { fileTypes, reasons, type Scan } from "./model";
 import photo from "../samples/field.jpg?inline";
 import paper from "../samples/notes.pdf?inline";
+import badge from "../samples/badge.png?inline";
+import { Progress } from "./Progress";
+import { Picker, Compare, MakeButton } from "./Results";
+import { version } from "./session";
+import { safeName } from "./download";
 import "./style.css";
+import "./preview.css";
 
 function Modal({
   title,
@@ -62,7 +66,15 @@ function pretty(n: number) {
 const samples = [
   ["field.jpg", photo, "예제 사진"],
   ["notes.pdf", paper, "예제 문서"],
+  ["badge.png", badge, "예제 PNG"],
 ];
+function sampleFile(index: number) {
+  const [name, url] = samples[index];
+  const bytes = Uint8Array.from(atob(url.split(",")[1]), (c) =>
+    c.charCodeAt(0),
+  );
+  return new File([bytes], name, { type: url.slice(5, url.indexOf(";")) });
+}
 const titles = {
   help: "도움말",
   history: "처리 이력",
@@ -88,13 +100,90 @@ function App() {
   const [drag, setDrag] = useState(false);
   const [checked, recheck] = useState(false);
   const [saved, save] = useState(false);
+  const [large, zoom] = useState(false);
+  const [stem, rename] = useState("");
+  const [hide, setHide] = useState(false);
   const [quiz, setQuiz] = useState("");
   const input = useRef<HTMLInputElement>(null);
   const top = useRef<HTMLHeadingElement>(null);
+  const filename =
+    copy && after ? safeName(stem, after.format, copy.name.split(".")[0]) : "";
   const done = session?.done;
   const all = scan?.items.map((i) => i.id) ?? [];
   const everything = selected.length === all.length;
   useEffect(() => store("session", session), [session]);
+  useEffect(() => {
+    if (!session) {
+      store("checkpoint", null);
+      return;
+    }
+    if (!file || !scan) return;
+    const index = samples.findIndex(([name]) => file.name === name);
+    if (index >= 0)
+      store("checkpoint", {
+        index,
+        picks: scan.items.flatMap((i, k) =>
+          selected.includes(i.id) ? [k] : [],
+        ),
+      });
+  }, [session, file, scan, selected]);
+  useEffect(() => {
+    const saved = read<{ index: number; picks: number[] } | null>(
+      "checkpoint",
+      null,
+    );
+    if (!session?.done[0] || !saved) return;
+    const state = session;
+    async function restore() {
+      setBusy("복원");
+      try {
+        const original = sampleFile(saved!.index);
+        const { scan } = await run(original);
+        const ids = saved!.picks.map((k) => scan.items[k].id);
+        if (state.done[4]) {
+          const result = await run(original, ids);
+          const duplicate = prepare(result);
+          if (state.done[6]) {
+            const fresh = await run(duplicate);
+            if (JSON.stringify(fresh.scan) !== JSON.stringify(result.scan))
+              throw Error();
+            recheck(true);
+          }
+        }
+        setFile(original);
+        setScan(scan);
+        select(ids);
+      } catch {
+        reset();
+        store("checkpoint", null);
+        mark({
+          errors: [...state.errors, "복원"],
+          done: state.done.map(() => false),
+          analysis: null,
+          removal: null,
+          recheck: null,
+          opened: false,
+        });
+        fail("예제를 복원하지 못했어요. 같은 코드로 예제를 다시 선택하세요.");
+      } finally {
+        setBusy("");
+      }
+    }
+    void restore();
+  }, []);
+  function prepare(result: Awaited<ReturnType<typeof run>>) {
+    const type = fileTypes[result.scan.format];
+    const suffix = crypto
+      .getRandomValues(new Uint32Array(1))[0]
+      .toString(16)
+      .padStart(8, "0");
+    const duplicate = new File([result.output!], suffix + type.ext, {
+      type: type.mime,
+    });
+    setCopy(duplicate);
+    setAfter(result.scan);
+    return duplicate;
+  }
   useEffect(() => store("history", history), [history]);
   useEffect(() => {
     if (scan || after || busy || error) top.current?.focus();
@@ -107,6 +196,8 @@ function App() {
     setSession((s) => (s ? update(s, p, step) : null));
   }
   function reset() {
+    setHide(false);
+    rename("");
     setFile(undefined);
     setScan(undefined);
     setAfter(undefined);
@@ -127,6 +218,7 @@ function App() {
     fail("");
     setBusy(action);
     if (action === "분석") {
+      store("checkpoint", null);
       reset();
       setFile(source);
       if (session)
@@ -149,16 +241,7 @@ function App() {
         setScan(result.scan);
         mark({ analysis: true });
       } else if (action === "제거") {
-        const extension = result.scan.format === "JPEG" ? ".jpg" : ".pdf";
-        const stem =
-          "FileTrust-copy-" +
-          crypto.getRandomValues(new Uint32Array(1))[0].toString(16);
-        setCopy(
-          new File([result.output!], stem + extension, {
-            type: extension === ".jpg" ? "image/jpeg" : "application/pdf",
-          }),
-        );
-        setAfter(result.scan);
+        prepare(result);
         mark({ removal: true }, 4);
       } else {
         if (
@@ -172,6 +255,17 @@ function App() {
       }
       record(result.scan.format + " · " + action + " 성공");
     } catch (e) {
+      if (action === "재검사") {
+        save(false);
+        setCopy(undefined);
+        setAfter(undefined);
+        if (session)
+          mark({
+            done: session.done.map((v, i) => i < 4 && v),
+            removal: null,
+            opened: false,
+          });
+      }
       fail(
         typeof e === "string"
           ? e
@@ -199,20 +293,10 @@ function App() {
     }
     void act(files[0], "분석");
   }
-  function sample(name: string, url: string) {
-    const bytes = Uint8Array.from(atob(url.split(",")[1]), (c) =>
-      c.charCodeAt(0),
-    );
-    void act(
-      new File([bytes], name, {
-        type: name.endsWith("jpg") ? "image/jpeg" : "application/pdf",
-      }),
-      "분석",
-    );
-  }
   function choose(ids: string[]) {
     select(ids);
     if (ids.length) mark({}, 3);
+    else if (session) mark({ done: session.done.map((v, i) => i < 3 && v) });
   }
   const evaluationLocked = session && !done?.[2];
   const headline = busy
@@ -259,7 +343,7 @@ function App() {
           </nav>
         </div>
       </header>
-      <main className="wrap">
+      <main className={large ? "wrap largeText" : "wrap"}>
         {session && !busy && (
           <Evaluation state={session} end={() => setModal("end")} mark={mark} />
         )}
@@ -296,12 +380,7 @@ function App() {
           </div>
         )}
         {busy ? (
-          <section className="panel loading" role="status">
-            <LoaderCircle />
-            {busy === "제거"
-              ? "선택한 정보를 지우고 복사본을 확인하고 있어요."
-              : "이 기기에서 파일 정보를 읽고 있어요."}
-          </section>
+          <Progress action={busy} />
         ) : !scan ? (
           <section className="panel home">
             {!session && (
@@ -321,13 +400,13 @@ function App() {
                 <Art />
                 <h2>여기에 파일을 끌어다 놓으세요</h2>
                 <p>
-                  JPG, JPEG, PDF <span>·</span> 파일당 최대 25 MB
+                  JPG · JPEG · PNG · PDF <span>·</span> 파일당 최대 25 MB
                 </p>
                 <input
                   ref={input}
                   type="file"
                   hidden
-                  accept=".jpg,.jpeg,.pdf"
+                  accept=".jpg,.jpeg,.png,.pdf"
                   onChange={(e) => {
                     pick(e.target.files);
                     e.target.value = "";
@@ -340,21 +419,28 @@ function App() {
                   <FolderOpen />
                   파일 선택
                 </button>
+                <small className="private">
+                  <LockKeyhole />이 기기에서 검사해요. 원본은 그대로 유지돼요.
+                </small>
               </div>
             )}
             <div className="examples row spread">
               <div>
                 <h2>{session ? "테스트 파일" : "예제 파일로 먼저 해보세요"}</h2>
-                <p>가상 정보만 담은 연습용 파일이에요.</p>
+                <p>
+                  {session
+                    ? "아래에서 예제 한 개를 선택하세요."
+                    : "평가에 참여하려면 상단의 ‘평가 시작’을 누르세요."}
+                </p>
               </div>
               <div className="row">
-                {samples.map(([name, url, label], i) => (
+                {samples.map(([name, , label], i) => (
                   <button
                     key={name}
                     className="outline"
-                    onClick={() => sample(name, url)}
+                    onClick={() => void act(sampleFile(i), "분석")}
                   >
-                    {i ? (
+                    {i === 1 ? (
                       <FileText className="pdf" />
                     ) : (
                       <Image className="pic" />
@@ -379,9 +465,7 @@ function App() {
                   : "발견한 정보 " + all.length + "개"}
               </h2>
               {after ? (
-                <strong>
-                  선택한 {selected.length}개 제거 · {pretty(after.size)}
-                </strong>
+                <strong>복사본 · {pretty(after.size)}</strong>
               ) : (
                 all.length > 0 && (
                   <label>
@@ -400,8 +484,14 @@ function App() {
               {!all.length
                 ? "검사 범위에서 발견된 정보가 없어요. 본문과 사진 속 글자는 직접 확인해 주세요."
                 : after
-                  ? "선택하지 않은 항목은 복사본에 남아 있어요."
-                  : "지울 항목을 선택하세요. 위험도는 프로젝트의 초기 기준이며 법적 판정이 아니에요."}
+                  ? checked
+                    ? "복사본을 다시 읽어 결과가 일치하는지 확인했어요."
+                    : session && !done?.[5]
+                      ? "두 열을 비교한 뒤 ‘전후 비교를 확인했어요’를 누르면 재검사할 수 있어요."
+                      : "복사본 열에서 남은 값을 확인한 뒤 아래에서 재검사하세요."
+                  : scan.format === "PDF"
+                    ? "문서에 딸린 정보예요. 위험도별로 접거나 펼칠 수 있어요."
+                    : "사진의 촬영 기록(EXIF)과 부가 정보예요. 위험도별로 접거나 펼칠 수 있어요."}
             </p>
             {session && !after && !done?.[2] && scan.items.length > 0 && (
               <div className="task">
@@ -436,59 +526,64 @@ function App() {
                 )}
               </div>
             )}
-            {scan.items.map((i) => {
-              const [level, why] = reasons[i.kind],
-                on = selected.includes(i.id);
-              return (
-                <label key={i.id} className={"entry " + (on ? "chosen" : "")}>
-                  {!after && (
-                    <input
-                      type="checkbox"
-                      checked={on}
-                      disabled={!!evaluationLocked}
-                      aria-label={i.label}
-                      onChange={() =>
-                        choose(
-                          on
-                            ? selected.filter((k) => k !== i.id)
-                            : [...selected, i.id],
-                        )
-                      }
-                    />
+            {all.length > 0 &&
+              (after ? (
+                <Compare
+                  original={scan}
+                  after={after}
+                  hide={hide}
+                  setHide={setHide}
+                />
+              ) : (
+                <Picker
+                  scan={scan}
+                  locked={!!evaluationLocked}
+                  selected={selected}
+                  choose={choose}
+                />
+              ))}
+            {after && (!session || checked) && (
+              <div className="nameBox">
+                <label htmlFor="stem">저장 이름 (선택)</label>
+                <input
+                  id="stem"
+                  type="text"
+                  placeholder="FileTrust-copy"
+                  autoComplete="off"
+                  value={stem}
+                  aria-invalid={!filename}
+                  aria-describedby="newname"
+                  onChange={(e) => {
+                    rename(e.target.value);
+                    save(false);
+                  }}
+                />
+                <span id="newname">
+                  {filename ? (
+                    <bdi>{filename}</bdi>
+                  ) : (
+                    "한글·영문·숫자·공백·밑줄·붙임표를 사용해 40자 이내로 입력하세요."
                   )}
-                  <div className="value">
-                    <b>{i.label}</b>
-                    <bdi>{i.value}</bdi>
-                  </div>
-                  <div className="reason">
-                    <span className={"badge r" + level}>{level}</span>
-                    {why}
-                  </div>
-                  {after && (
-                    <strong className={on ? "" : "muted"}>
-                      {on ? "제거됨" : "유지됨"}
-                    </strong>
-                  )}
-                </label>
-              );
-            })}
-            {all.length > 0 && (
-              <div className="actions">
+                </span>
+              </div>
+            )}
+            {checked && (
+              <p className="success" role="status">
+                <CheckCircle2 />
+                재검사 완료 · 선택한 {selected.length}개가 감지되지 않았어요.
+                남은 항목 {after?.items.length}개
+              </p>
+            )}
+            {all.length > 0 && !evaluationLocked && (
+              <div className={"actions " + (!after ? "sticky" : "")}>
                 {!after ? (
-                  <>
-                    <span>{selected.length}개 선택</span>
-                    <button
-                      className="primary"
-                      disabled={!selected.length}
-                      onClick={() => void act(file!, "제거")}
-                    >
-                      복사본 만들기
-                      <ArrowRight />
-                    </button>
-                  </>
+                  <MakeButton
+                    count={selected.length}
+                    submit={() => void act(file!, "제거")}
+                  />
                 ) : (
                   <>
-                    {!session && (
+                    {!session?.done[7] && (
                       <button
                         className="text"
                         onClick={() => {
@@ -497,6 +592,13 @@ function App() {
                           recheck(false);
                           save(false);
                           fail("");
+                          if (session)
+                            mark({
+                              done: session.done.map((v, i) => i < 4 && v),
+                              removal: null,
+                              recheck: null,
+                              opened: false,
+                            });
                         }}
                       >
                         선택 변경
@@ -518,8 +620,9 @@ function App() {
                     {(!session || checked) && (
                       <button
                         className="primary"
+                        disabled={!filename}
                         onClick={() => {
-                          download(copy!, copy!.name);
+                          download(copy!, filename);
                           save(true);
                           record("복사본 다운로드 요청");
                         }}
@@ -532,16 +635,11 @@ function App() {
                 )}
               </div>
             )}
-            {checked && (
-              <p className="success" role="status">
-                <CheckCircle2 />
-                재검사 완료 · 선택한 {selected.length}개가 감지되지 않았어요.
-                남은 항목 {after?.items.length}개
-              </p>
-            )}
             {saved && (
-              <p role="status">
-                다운로드를 요청했어요. 브라우저의 다운로드 목록에서 확인하세요.
+              <p role="status" className="downloadNote">
+                다운로드를 요청했어요. 브라우저의 다운로드 목록(Windows에서
+                Ctrl+J)에서 <bdi>{filename}</bdi>을 확인하세요. 파일이 없으면
+                다운로드 버튼을 다시 누르세요.
               </p>
             )}
           </section>
@@ -550,8 +648,8 @@ function App() {
           <p>
             <LockKeyhole />
             <span>
-              <b>이 기기에서만 처리해요.</b> 파일을 서버로 보내거나 보관하지
-              않아요.
+              <b>이 기기에서만 처리해요.</b> 파일을 서버로 보내지 않아요. 공용
+              기기에서는 다운로드한 파일과 처리 이력을 지우고 탭을 닫으세요.
             </span>
           </p>
           <p>
@@ -562,6 +660,16 @@ function App() {
             </span>
           </p>
         </aside>
+        <footer className="row spread">
+          <small>FileTrust v{version}</small>
+          <button
+            className="text"
+            aria-pressed={large}
+            onClick={() => zoom(!large)}
+          >
+            {large ? "기본 글자" : "큰 글자"}
+          </button>
+        </footer>
       </main>
       {modal && (
         <Modal title={titles[modal]} close={close}>
@@ -581,9 +689,10 @@ function App() {
               </p>
               <h3>검사 범위</h3>
               <p>
-                JPG의 EXIF와 일부 부가 정보, PDF 문서 속성과 문서 XMP를
-                검사해요. 묶음 정보는 전체를 지워요. 같은 값이 다른 항목에도
-                있을 수 있어요. 사진 방향은 유지해요.
+                JPG와 정지 PNG의 촬영 기록(EXIF)과 일부 부가 정보, PDF 문서
+                속성과 문서 정보 묶음(XMP)을 검사해요. 묶음 정보는 전체를
+                지워요. 같은 값이 다른 항목에도 있을 수 있어요. 사진 방향은
+                유지해요.
               </p>
               <p>
                 기타 숨은 영역, 첨부물, 악성코드는 검사하지 않아요. 일부 사진과
@@ -624,13 +733,14 @@ function App() {
               <p>
                 동의하면 익명 코드, 버전, 시작·종료 시각과 소요 시간, 단계 완료,
                 분석·제거·재검사 성공, 오류 단계, 도움말 및 설문 열람과 제출
-                자기 확인을 이 탭에 기록해요. 이름, 학번, 연락처, 파일은
+                자기 확인을 이 탭에 기록해요. 새로고침에 대비해 예제 번호와 선택
+                항목의 순번도 이 탭에 저장해요. 이름, 학번, 연락처, 파일은
                 수집하지 않아요.
               </p>
               <p>
                 자동 전송은 없어요. 기록은 평가 종료로 지우며, 직접 저장한
-                JSON은 별도로 남아요. 설문은 외부 네이버폼에서 진행해요. 언제든
-                중단할 수 있어요.
+                JSON은 별도로 남아요. 설문 링크가 있는 버전에서는 외부
+                네이버폼을 열 수 있어요. 언제든 중단할 수 있어요.
               </p>
               <label>
                 <input
