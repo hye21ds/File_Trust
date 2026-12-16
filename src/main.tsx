@@ -69,6 +69,8 @@ const titles = {
   consent: "사용자 테스트 시작",
   end: "평가 종료",
 };
+window.addEventListener("dragover", (e) => e.preventDefault());
+window.addEventListener("drop", (e) => e.preventDefault());
 function App() {
   const [modal, setModal] = useState<keyof typeof titles>();
   const [history, setHistory] = useState(() => read<string[]>("history", []));
@@ -98,6 +100,7 @@ function App() {
     if (scan || after || busy || error) top.current?.focus();
   }, [scan, after, busy, error]);
   function record(label: string) {
+    if (session) return;
     setHistory((old) => [label, ...old].slice(0, 20));
   }
   function mark(p: Partial<Session>, step?: number) {
@@ -126,7 +129,15 @@ function App() {
     if (action === "분석") {
       reset();
       setFile(source);
-      mark({}, 0);
+      if (session)
+        setSession({
+          ...start(),
+          code: session.code,
+          started: session.started,
+          help: session.help,
+          errors: session.errors,
+          done: session.done.map((_, i) => i === 0),
+        });
     }
     if (action === "재검사") recheck(false);
     try {
@@ -260,7 +271,7 @@ function App() {
             {!scan && !busy && (
               <p>
                 {session
-                  ? "아래 사진 또는 문서를 선택하면 검사가 시작돼요."
+                  ? "예제를 새로 선택하면 같은 코드로 미션을 처음부터 진행해요."
                   : "사진이나 PDF에 숨은 정보를 확인하고, 원하는 항목을 지운 복사본을 만드세요."}
               </p>
             )}
@@ -584,8 +595,8 @@ function App() {
           {modal === "history" && (
             <>
               <p>
-                현재 탭의 최근 작업 20개만 표시해요. 파일명이나 내용은 기록하지
-                않아요.
+                현재 탭에서 일반 모드로 처리한 최근 작업 20개만 표시해요.
+                파일명이나 내용은 기록하지 않아요.
               </p>
               {history.length ? (
                 <>

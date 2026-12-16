@@ -61,7 +61,7 @@ export function start(): Session {
   };
 }
 export function update(state: Session, patch: Partial<Session>, step?: number) {
-  const done = [...state.done];
+  const done = [...(patch.done ?? state.done)];
   if (step !== undefined) done[step] = true;
   return {
     ...state,
