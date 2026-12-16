@@ -26,3 +26,13 @@ def test_pdf():
     assert doc.pages[0].extract_text() == PdfReader("samples/notes.pdf").pages[0].extract_text()
     assert "Keep this sentence" in doc.pages[0].extract_text()
     assert list(doc.pages[0].mediabox) == [0,0,520,680]
+
+def test_png():
+    original = Image.open("samples/badge.png")
+    image = Image.open(folder / "clean.png")
+    assert image.mode == original.mode == "RGBA"
+    assert image.size == original.size
+    assert image.tobytes() == original.tobytes()
+    assert original.text and not image.text
+    assert 34853 in original.getexif() and not image.getexif().get_ifd(34853)
+    assert set(image.getexif()).issubset({274})

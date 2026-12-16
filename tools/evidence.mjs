@@ -4,7 +4,7 @@ import { createHash } from "node:crypto";
 import { release } from "node:os";
 import { chromium } from "@playwright/test";
 
-const folder = "docs/evidence/tests/";
+const folder = "docs/evidence/tests/v0.2/";
 mkdirSync(folder, { recursive: true });
 const stamp = () => new Date().toISOString();
 const digest = (file) =>
@@ -15,7 +15,7 @@ const browser = await chromium.launch({
   channel: process.env.BROWSER_CHANNEL || "chrome",
 });
 const result = {
-  version: "0.1.0",
+  version: "0.2.0-preview.1",
   started: stamp(),
   environment: [
     process.platform,
@@ -25,6 +25,7 @@ const result = {
   ],
   issue: null,
   feedback: null,
+  simulatedDesignCases: "M01-M10",
   runs: [],
 };
 await browser.close();
@@ -86,7 +87,7 @@ run("independent download verification", py, [
   "-q",
   "tests/verify_downloads.py",
 ]);
-const path = "docs/evidence/screenshots/v0.1/";
+const path = "docs/evidence/screenshots/v0.2/";
 result.screenshots = readdirSync(path)
   .filter((s) => s.endsWith(".png"))
   .map((s) => ({ path: path + s, sha256: digest(path + s) }));

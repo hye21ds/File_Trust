@@ -1,0 +1,155 @@
+{
+  "version": "0.2.0-preview.1",
+  "started": "2026-12-16T19:09:41.364Z",
+  "environment": [
+    "win32",
+    "10.0.19045",
+    "v24.24.0",
+    "158.0.8127.108"
+  ],
+  "issue": null,
+  "feedback": null,
+  "simulatedDesignCases": "M01-M10",
+  "runs": [
+    {
+      "label": "Python",
+      "started": "2026-12-16T19:09:41.419Z",
+      "ended": "2026-12-16T19:09:41.437Z",
+      "success": true,
+      "exit": 0,
+      "summary": [
+        "Python 3.13.17"
+      ]
+    },
+    {
+      "label": "unit and integration",
+      "started": "2026-12-16T19:09:41.438Z",
+      "ended": "2026-12-16T19:09:42.085Z",
+      "success": true,
+      "exit": 0,
+      "summary": [
+        "Tests  29 passed (29)"
+      ]
+    },
+    {
+      "label": "mock form build",
+      "started": "2026-12-16T19:09:42.085Z",
+      "ended": "2026-12-16T19:09:42.834Z",
+      "success": true,
+      "exit": 0,
+      "summary": [
+        "✓ built in 199ms"
+      ]
+    },
+    {
+      "label": "survey navigation intercepted locally",
+      "started": "2026-12-16T19:09:42.834Z",
+      "ended": "2026-12-16T19:09:45.867Z",
+      "success": true,
+      "exit": 0,
+      "summary": [
+        "ok 1 tests\\browser.spec.ts:160:1 › consent, missions, export, survey configuration, erase (1.9s)",
+        "1 passed (2.5s)"
+      ]
+    },
+    {
+      "label": "offline build without survey",
+      "started": "2026-12-16T19:09:45.868Z",
+      "ended": "2026-12-16T19:09:46.613Z",
+      "success": true,
+      "exit": 0,
+      "summary": [
+        "✓ built in 206ms"
+      ]
+    },
+    {
+      "label": "offline browser and download",
+      "started": "2026-12-16T19:09:46.647Z",
+      "ended": "2026-12-16T19:09:58.243Z",
+      "success": true,
+      "exit": 0,
+      "summary": [
+        "ok 1 tests\\browser.spec.ts:29:1 › keyboard upload, GPS only, download, new inspection, no network or private history (1.8s)",
+        "ok 2 tests\\browser.spec.ts:87:3 › mobile clear and re-open jpg (810ms)",
+        "ok 3 tests\\browser.spec.ts:87:3 › mobile clear and re-open pdf (833ms)",
+        "ok 4 tests\\browser.spec.ts:87:3 › mobile clear and re-open png (684ms)",
+        "ok 5 tests\\browser.spec.ts:116:1 › drop, parser error, retry and progress (1.3s)",
+        "ok 6 tests\\browser.spec.ts:160:1 › consent, missions, export, survey configuration, erase (1.5s)",
+        "ok 7 tests\\browser.spec.ts:206:1 › M01 M02 M05 M07 inspect retained risk, filter and rename without persistence (1.3s)",
+        "ok 8 tests\\browser.spec.ts:250:1 › M03 M04 restore only the sample and invalidate stale stages (1.4s)",
+        "ok 9 tests\\browser.spec.ts:285:1 › M06 large text and pinned action on a narrow screen (680ms)",
+        "9 passed (11.1s)"
+      ]
+    },
+    {
+      "label": "independent download verification",
+      "started": "2026-12-16T19:09:58.244Z",
+      "ended": "2026-12-16T19:09:58.615Z",
+      "success": true,
+      "exit": 0,
+      "summary": [
+        "3 passed in 0.13s"
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "docs/evidence/screenshots/v0.2/01-home.png",
+      "sha256": "b154683a95e92dad5616b5eec5df65bffdfcfb9222c67c300dc257c5c96c1c99"
+    },
+    {
+      "path": "docs/evidence/screenshots/v0.2/02-file-focus.png",
+      "sha256": "b98fcf3437181f533931e6e946ee83b358e46ca01f152ee9595d79a1c2dae51e"
+    },
+    {
+      "path": "docs/evidence/screenshots/v0.2/03-progress.png",
+      "sha256": "205f2006cb0187f795497ac92c511e1469c8400660094188377652c5eeb7f627"
+    },
+    {
+      "path": "docs/evidence/screenshots/v0.2/04-result.png",
+      "sha256": "616a9c9423fe3a3beb3cbdd673e64bf7686445d613fb11a325414510aea7b441"
+    },
+    {
+      "path": "docs/evidence/screenshots/v0.2/05-select.png",
+      "sha256": "ba0bc54f917e08e6d94afe1d2c06aee5f7c4aff89c139d0be8ffd46aa245e047"
+    },
+    {
+      "path": "docs/evidence/screenshots/v0.2/06-compare.png",
+      "sha256": "b9113c13e1ac8a5627ad1357814ee77c54edb433b742d349e56a5333751d169c"
+    },
+    {
+      "path": "docs/evidence/screenshots/v0.2/07-recheck.png",
+      "sha256": "fe3d4e185046edaab8c8b03ba5767a6cbfac9d43164daebb31dd5d771c431b5c"
+    },
+    {
+      "path": "docs/evidence/screenshots/v0.2/08-download.png",
+      "sha256": "e8fdb8fb57529400d4a329e9210dc6981153b15ca300bbfb6d0115d59d073908"
+    },
+    {
+      "path": "docs/evidence/screenshots/v0.2/09-error.png",
+      "sha256": "9bf52345a12def9eebbfe322d805be6b816e6a29dad1f99610324b9b41355a07"
+    },
+    {
+      "path": "docs/evidence/screenshots/v0.2/10-mobile.png",
+      "sha256": "8e7ef8bdbe53afbcb2e62b92e097d57e4e8220c7af2e937ce31e698dd5ffb777"
+    },
+    {
+      "path": "docs/evidence/screenshots/v0.2/11-pdf-mobile.png",
+      "sha256": "d29ecc7916e19bf6ee8561633099720df3e42f29dd5093777d9b42444ae10262"
+    },
+    {
+      "path": "docs/evidence/screenshots/v0.2/12-retained-risk.png",
+      "sha256": "83e685228eaa0d1e4d890946055f8346cfc530d6993c6d339bf9534663a36ae6"
+    },
+    {
+      "path": "docs/evidence/screenshots/v0.2/13-png-resume.png",
+      "sha256": "131fdf8484c98534faa41dae0d5fe25860b6a8fa573343ff58dff0bf8ea00ac1"
+    },
+    {
+      "path": "docs/evidence/screenshots/v0.2/14-large-text.png",
+      "sha256": "15fdbee5c9be6f973f38dd5a4250527f110ac5d9dedd9d3d0440bb9d73f45e20"
+    }
+  ],
+  "buildSha256": "3de5bfebc344cbd10f8290d7731fb142f429942a3e8d12a8bd19028286ff8061",
+  "finished": "2026-12-16T19:09:58.619Z"
+}
