@@ -1,0 +1,138 @@
+{
+  "version": "0.1.0",
+  "started": "2026-12-16T18:27:25.036Z",
+  "environment": [
+    "win32",
+    "10.0.19045",
+    "v24.24.0",
+    "158.0.8127.108"
+  ],
+  "issue": null,
+  "feedback": null,
+  "runs": [
+    {
+      "label": "Python",
+      "started": "2026-12-16T18:27:25.086Z",
+      "ended": "2026-12-16T18:27:25.103Z",
+      "success": true,
+      "exit": 0,
+      "summary": [
+        "Python 3.13.17"
+      ]
+    },
+    {
+      "label": "unit and integration",
+      "started": "2026-12-16T18:27:25.103Z",
+      "ended": "2026-12-16T18:27:25.858Z",
+      "success": true,
+      "exit": 0,
+      "summary": [
+        "Tests  24 passed (24)"
+      ]
+    },
+    {
+      "label": "mock form build",
+      "started": "2026-12-16T18:27:25.858Z",
+      "ended": "2026-12-16T18:27:26.641Z",
+      "success": true,
+      "exit": 0,
+      "summary": [
+        "✓ built in 217ms"
+      ]
+    },
+    {
+      "label": "survey navigation intercepted locally",
+      "started": "2026-12-16T18:27:26.641Z",
+      "ended": "2026-12-16T18:27:29.563Z",
+      "success": true,
+      "exit": 0,
+      "summary": [
+        "ok 1 tests\\browser.spec.ts:148:1 › consent, missions, export, survey configuration, erase (1.8s)",
+        "1 passed (2.4s)"
+      ]
+    },
+    {
+      "label": "offline build without survey",
+      "started": "2026-12-16T18:27:29.564Z",
+      "ended": "2026-12-16T18:27:30.284Z",
+      "success": true,
+      "exit": 0,
+      "summary": [
+        "✓ built in 202ms"
+      ]
+    },
+    {
+      "label": "offline browser and download",
+      "started": "2026-12-16T18:27:30.322Z",
+      "ended": "2026-12-16T18:27:37.541Z",
+      "success": true,
+      "exit": 0,
+      "summary": [
+        "ok 1 tests\\browser.spec.ts:20:1 › keyboard upload, GPS only, download, new inspection, no network or private history (1.6s)",
+        "ok 2 tests\\browser.spec.ts:76:3 › mobile clear and re-open jpg (827ms)",
+        "ok 3 tests\\browser.spec.ts:76:3 › mobile clear and re-open pdf (872ms)",
+        "ok 4 tests\\browser.spec.ts:105:1 › drop, parser error, retry and progress (1.3s)",
+        "ok 5 tests\\browser.spec.ts:148:1 › consent, missions, export, survey configuration, erase (1.3s)",
+        "5 passed (6.7s)"
+      ]
+    },
+    {
+      "label": "independent download verification",
+      "started": "2026-12-16T18:27:37.542Z",
+      "ended": "2026-12-16T18:27:37.911Z",
+      "success": true,
+      "exit": 0,
+      "summary": [
+        "2 passed in 0.11s"
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "docs/evidence/screenshots/v0.1/01-home.png",
+      "sha256": "a112ca15a035f3d042466481b2453eaa79c9d0786d1d1b925f2f84bafed258ac"
+    },
+    {
+      "path": "docs/evidence/screenshots/v0.1/02-file-focus.png",
+      "sha256": "d5e69743b7c566c69f43b74498eb029e8b051f1fa505b9df793de070b21ca3d7"
+    },
+    {
+      "path": "docs/evidence/screenshots/v0.1/03-progress.png",
+      "sha256": "f21c4dfdf15112e5859f1fc974ebabf3c7e4161ef629d410f4049b5bcdd8645a"
+    },
+    {
+      "path": "docs/evidence/screenshots/v0.1/04-result.png",
+      "sha256": "9a186d5b117bde0677eb13dba66f4ca7d2ae029685e2ee8f487ecfbae20fadc3"
+    },
+    {
+      "path": "docs/evidence/screenshots/v0.1/05-select.png",
+      "sha256": "01e861e096ea8f3b3553c70f0bfe00a29e139c190cfdcceaf597f47f1746e9c2"
+    },
+    {
+      "path": "docs/evidence/screenshots/v0.1/06-compare.png",
+      "sha256": "5e237dc64bcfede6c25d3972deb21ca1688882aa3c3c47e50a04a70f03895134"
+    },
+    {
+      "path": "docs/evidence/screenshots/v0.1/07-recheck.png",
+      "sha256": "69d9ee815e2cbd64febf7eea2ae0c52161fd4bd515cbf77a0bf57e613120e34e"
+    },
+    {
+      "path": "docs/evidence/screenshots/v0.1/08-download.png",
+      "sha256": "031e42a1a8547730e022107306663581b3424a8a62b410cbe7518da2645669ae"
+    },
+    {
+      "path": "docs/evidence/screenshots/v0.1/09-error.png",
+      "sha256": "339ed394c8216dd7b49229e8474c342f1f4b2529ef7306ab4f1b47109911765e"
+    },
+    {
+      "path": "docs/evidence/screenshots/v0.1/10-mobile.png",
+      "sha256": "ab1f91768f3264a14a27e27f64f88cea7836aed111b7f0a726d36ebda0f011a9"
+    },
+    {
+      "path": "docs/evidence/screenshots/v0.1/11-pdf-mobile.png",
+      "sha256": "9cb36ea822d716d65b3a47de2fa45e6e9272b2e7c05356b78e388e15179ec7b2"
+    }
+  ],
+  "buildSha256": "c12030f8fabc7944bd78c2acdcf17008dc3aa6e08e7dc466e67344907de4d36e",
+  "finished": "2026-12-16T18:27:37.913Z"
+}
