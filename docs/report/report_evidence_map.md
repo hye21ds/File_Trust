@@ -13,4 +13,6 @@
 |O1|평가 준비|docs/templates/participant_guide.md, task_sheet.md, naver_form.md|평가 계획|실제 운영 전|
 |O2|피드백 판단 절차|docs/templates/operator_guide.md, improvement_decision_table.csv, tools/feedback.py|빈 양식|실제 응답 미제공|
 |R1|실행본 해시|docs/evidence/releases/v0.1.0.md|빌드 파일과 테스트 기록|빌드 확인|
-|후속|v0.2, v0.3 개선 및 효과|근거 미생성|응답, 이슈, 재평가 필요|미실행|
+|P1|모의 자료 50건 설계 판단|docs/evidence/improvements/preview-plan.md|비공개 모의 엑셀|실제 설문과 분리|
+|P2|미리보기 기능·기술 검증|docs/evidence/tests/v0.2/README.md, docs/evidence/releases/v0.2.0-preview.1.md|verification.json, screenshots/v0.2|개발 검증 완료|
+|후속|정식 v0.2, v0.3 개선 및 효과|근거 미생성|응답, 이슈, 재평가 필요|미실행|

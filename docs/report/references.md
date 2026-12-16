@@ -8,3 +8,5 @@
 - MDN의 [File API](https://developer.mozilla.org/en-US/docs/Web/API/File_API), [Web Workers](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Using_web_workers), [sessionStorage](https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage)를 파일 선택, 작업 분리와 탭 기록의 근거로 사용했다.
 - [Vite 환경 변수](https://vite.dev/guide/env-and-mode)와 [Playwright 다운로드](https://playwright.dev/docs/downloads)를 설문 링크 빌드 설정과 저장 검증에 참고했다.
 - 사용한 패키지 버전은 package-lock.json 및 tools/requirements.txt, 실행본에 포함된 라이선스는 [고지 파일](../../THIRD_PARTY_NOTICES.md)에 정리했다.
+
+- [W3C PNG 3판](https://www.w3.org/TR/png-3/)에서 정지 PNG의 텍스트, EXIF, 시간 블록과 CRC 구조를 참고했다.

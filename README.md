@@ -1,15 +1,19 @@
 # FileTrust
 
-공유하기 전 사진과 PDF에 들어 있는 위치, 작성자, 프로그램 등의 메타데이터를 보고 선택한 항목을 지운 복사본을 만드는 한국어 도구입니다. 현재 버전은 **v0.1.0 · 첫 사용자 평가 준비** 단계입니다.
+공유하기 전 사진과 PDF에 들어 있는 위치, 작성자, 프로그램 등의 메타데이터를 보고 선택한 항목을 지운 복사본을 만드는 한국어 도구입니다. 이 브랜치는 **v0.2.0-preview.1**입니다. 모의 응답 50건을 분석해 만든 기능 미리보기입니다. 실제 학생 평가와 정식 배포는 아직 진행하지 않았습니다.
 
-![초기 화면](docs/evidence/screenshots/v0.1/01-home.png)
+[4쪽 분석 보고서](docs/report/preview-analysis.pdf) · [모의 자료 분석과 결정표](docs/evidence/improvements/preview-plan.md) · [기술 검증 및 화면 비교](docs/evidence/tests/v0.2/README.md) · [실행 파일 해시](docs/evidence/releases/v0.2.0-preview.1.md)
+
+원본과 복사본의 정보를 나란히 비교하고 남은 위치를 확인할 수 있습니다. 큰 글자, 위험별 접기, 복사본 이름 변경, 예제 작업 이어하기와 정지 PNG 검사를 추가했습니다.
+
+![초기 화면](docs/evidence/screenshots/v0.2/01-home.png)
 
 ## 바로 사용하기
 
-전달받은 FileTrust-v0.1.0.html 또는 직접 빌드한 dist/index.html을 Chrome에서 엽니다. 서버 설치 없이 실행됩니다. **사용자 평가에는 개인 파일을 쓰지 마세요.** 화면의 예제 사진과 예제 문서를 이용하세요.
+전달받은 FileTrust-v0.2.0-preview.1.html, 압축을 푼 시작하기.html 또는 직접 빌드한 dist/index.html을 Chrome에서 엽니다. 서버 설치 없이 실행됩니다. **사용자 평가에는 개인 파일을 쓰지 마세요.** 화면의 예제 사진, 예제 PNG와 예제 문서를 이용하세요.
 
 - 일반 검사에서는 파일 선택 또는 끌어다 놓기 → 위험도와 근거 확인 → 항목 선택 → 복사본 만들기 → 비교 → 재검사 → 다운로드 순으로 진행합니다. 원본에 쓰지 않습니다.
-- JPG/JPEG, PDF 중 한 개씩 최대 25 MiB까지 처리합니다. 사진 4천만 화소, 문서 1,000쪽 이내입니다. 정밀 위치는 높음, 작성자·기기 등은 중간, 기술 정보는 낮음으로 표시하는 프로젝트 기준입니다.
+- JPG/JPEG, 정지 PNG, PDF 중 한 개씩 최대 25 MiB까지 처리합니다. 사진 4천만 화소, 문서 1,000쪽 이내입니다. 정밀 위치는 높음, 작성자·기기 등은 중간, 기술 정보는 낮음으로 표시하는 프로젝트 기준입니다.
 - 선택한 파일은 브라우저 안에서 처리합니다. 일반 이력은 이름이나 값 없이 최근 20건만 현재 탭에 둡니다. 다운로드한 결과는 사용자가 직접 관리합니다.
 - 사진 속 글자와 얼굴, PDF 본문과 첨부물, 일부 비표준 속성은 지우지 않습니다. 암호 또는 서명 정보가 있는 PDF 등은 처리할 수 없습니다. [검사 범위와 한계](docs/report/limitations.md)를 확인하세요.
 
@@ -18,7 +22,7 @@
 Node.js 24와 npm, Git, 브라우저 시험용 Chrome을 권장합니다. GitHub 소스에는 빌드 결과가 포함되지 않습니다. PowerShell에서 아래 명령을 사용합니다.
 
 ~~~powershell
-git clone https://github.com/hye21ds/File_Trust.git
+git clone --branch preview/v0.2 https://github.com/hye21ds/File_Trust.git
 Set-Location File_Trust
 .\run.ps1 install
 .\run.ps1 dev
@@ -46,11 +50,11 @@ $env:FT_PYTHON = (Resolve-Path .\.venv\Scripts\python.exe).Path
 .\run.ps1 evidence
 ~~~
 
-증빙 명령은 독립 파서로 실제 다운로드까지 검사합니다. 수동으로는 e2e 직후 .\.venv\Scripts\python.exe -m pytest -q tests/verify_downloads.py 를 실행합니다. 가상 파일 재생성은 같은 Python으로 tools/fixtures.py를 실행합니다. [검증 기록](docs/evidence/tests/README.md)과 [정답표](samples/answer_key.md)를 참고하세요.
+증빙 명령은 독립 파서로 실제 다운로드까지 검사합니다. 수동으로는 e2e 직후 .\.venv\Scripts\python.exe -m pytest -q tests/verify_downloads.py 를 실행합니다. 가상 파일 재생성은 같은 Python으로 tools/fixtures.py와 tools/png_fixture.py를 차례로 실행합니다. [검증 기록](docs/evidence/tests/v0.2/README.md)과 [정답표](samples/answer_key.md)를 참고하세요.
 
 ## 학생 평가와 설문 연결
 
-1. [운영 안내](docs/templates/operator_guide.md)와 [네이버폼 문항안](docs/templates/naver_form.md)에 따라 준비합니다. 현재 설문 링크는 비어 있어 관리자 문의 안내가 표시됩니다.
+1. [운영 안내](docs/templates/operator_guide.md)와 [네이버폼 문항안](docs/templates/naver_form.md)에 따라 준비합니다. 이 미리보기의 설문 링크는 비어 있어 7단계에서 종료합니다. 실험에 사용하려면 공개 응답 폼과 동의 안내를 해당 버전에 맞춰 분리하세요.
 2. .env.example을 .env.local로 복사하고 VITE_NAVER_FORM_URL= 뒤에 실제 공개 응답 URL을 적습니다. HTTPS의 form.naver.com, naver.me, form.office.naver.com 경로만 받습니다. 관리자 주소나 비밀값을 넣지 마세요. URL은 빌드 안에 공개됩니다.
 3. .\run.ps1 build 로 다시 만들어 dist/index.html을 전달합니다. 평가 시작 → 동의 → 예제 선택 → 미션 진행 → 재검사 후 설문 링크를 확인합니다. 외부 네이버폼 이용에는 인터넷이 필요합니다.
 4. [참여 안내](docs/templates/participant_guide.md)와 [미션](docs/templates/task_sheet.md)을 전달합니다. 익명 JSON은 참여자가 선택할 때만 저장합니다. 설문 제출 체크는 자기 보고입니다.
@@ -58,10 +62,10 @@ $env:FT_PYTHON = (Resolve-Path .\.venv\Scripts\python.exe).Path
 
 ## 구조와 버전
 
-- src/는 React 화면, Worker, 형식 검사와 JPEG·PDF 제거 로직입니다. [구조](docs/architecture/architecture.md)와 [개인정보 설계](docs/architecture/privacy_design.md)를 참조하세요.
+- src/는 React 화면, Worker, 형식 검사와 JPEG·PNG·PDF 제거 로직입니다. [구조](docs/architecture/architecture.md)와 [개인정보 설계](docs/architecture/privacy_design.md)를 참조하세요.
 - samples/는 가상 예제, tests/는 Vitest·Playwright·pytest 검사, tools/는 운영과 빌드 보조 도구입니다.
 - docs/templates/는 운영 양식, docs/evidence/는 실행 증빙, docs/report/는 [보고서 초안](docs/report/report_draft.md)과 [증빙 연결표](docs/report/report_evidence_map.md)입니다.
-- v0.1.0은 기존 FileTrust의 브라우저 검사 기능을 재사용하고 선택 제거와 평가 모드를 추가했습니다. v0.2와 v0.3은 실제 두 차례 평가 자료를 받아 결정할 계획입니다. [변경 이력](CHANGELOG.md)
+- v0.1.0은 기존 FileTrust의 브라우저 검사 기능을 재사용하고 선택 제거와 평가 모드를 추가했습니다. 정식 v0.2와 v0.3은 실제 두 차례 평가 자료를 받아 결정할 계획입니다. [변경 이력](CHANGELOG.md)
 
 ## 문제 해결
 
