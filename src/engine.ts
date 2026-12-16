@@ -1,5 +1,6 @@
 import { analyzeFile, MAX_SIZE } from "./legacy.js";
-import { check, rank, type Scan, InputError } from "./model";
+import { check, rank, type Scan, InputError, fileTypes } from "./model";
+import { png } from "./png";
 import { jpeg } from "./jpeg";
 import { pdf } from "./pdf";
 export function validate(file: File) {
@@ -12,8 +13,8 @@ export function validate(file: File) {
     "파일 이름이 올바르지 않아요. 이름을 바꾼 뒤 다시 시도해 주세요.",
   );
   check(
-    /\.(jpe?g|pdf)$/i.test(file.name),
-    "JPG, JPEG 또는 PDF 파일만 검사할 수 있어요.",
+    /\.(jpe?g|png|pdf)$/i.test(file.name),
+    "JPG, JPEG, PNG 또는 PDF 파일만 검사할 수 있어요.",
   );
 }
 export async function processFile(
@@ -28,12 +29,16 @@ export async function processFile(
   );
   check(base.structure);
   const format = base.real;
-  check(format === "JPEG" || format === "PDF");
+  check(format === "JPEG" || format === "PDF" || format === "PNG");
   const bytes = new Uint8Array(await file.arrayBuffer());
   const selection = new Set(ids);
   if (ids) check(selection.size, "제거할 항목을 선택해 주세요.");
   const data =
-    format === "JPEG" ? jpeg(bytes, selection) : await pdf(bytes, selection);
+    format === "JPEG"
+      ? jpeg(bytes, selection)
+      : format === "PNG"
+        ? png(bytes, selection)
+        : await pdf(bytes, selection);
   check(data.items.length <= 512, "항목이 너무 많아 처리할 수 없어요.");
   const scan: Scan = {
     format,
@@ -41,7 +46,7 @@ export async function processFile(
     items: data.items.sort((a, b) => rank(a) - rank(b)),
     size: file.size,
   };
-  if (format === "JPEG" && typeof createImageBitmap === "function") {
+  if (format !== "PDF" && typeof createImageBitmap === "function") {
     const bitmap = await createImageBitmap(file);
     bitmap.close();
   }
@@ -52,10 +57,7 @@ export async function processFile(
   );
   const output = data.bytes;
   const { scan: after } = await processFile(
-    new File(
-      [new Uint8Array(output)],
-      format === "PDF" ? "copy.pdf" : "copy.jpg",
-    ),
+    new File([new Uint8Array(output)], "copy" + fileTypes[format].ext),
   );
   const kept = scan.items.filter((i) => !selection.has(i.id));
   check(
@@ -71,5 +73,5 @@ export async function processFile(
 export function errorMessage(e: unknown) {
   return e instanceof InputError
     ? e.message
-    : "읽을 수 없는 파일이에요. 손상되지 않은 JPG 또는 잠금이 없는 PDF를 선택해 주세요.";
+    : "파일을 읽지 못했어요. 손상되지 않은 JPG·PNG 또는 잠금이 없는 PDF를 선택해 주세요.";
 }

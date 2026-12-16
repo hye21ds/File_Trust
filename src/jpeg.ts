@@ -42,7 +42,7 @@ const ascii = new TextDecoder();
 const prefix = (a: Uint8Array, n: number) => ascii.decode(a.subarray(0, n));
 
 // Rebuild only reachable TIFF data at its original offsets (including MakerNote).
-function tiff(
+export function tiff(
   a: Uint8Array,
   remove: Set<string>,
   report: (item: Item) => void,

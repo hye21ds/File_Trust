@@ -13,12 +13,17 @@ export const reasons = {
 export type Kind = keyof typeof reasons;
 export type Item = { id: string; label: string; value: string; kind: Kind };
 export type Scan = {
-  format: "JPEG" | "PDF";
+  format: "JPEG" | "PNG" | "PDF";
   detail: string;
   items: Item[];
   size: number;
 };
 export class InputError extends Error {}
+export const fileTypes = {
+  JPEG: { ext: ".jpg", mime: "image/jpeg" },
+  PNG: { ext: ".png", mime: "image/png" },
+  PDF: { ext: ".pdf", mime: "application/pdf" },
+} as const;
 export function check(
   ok: unknown,
   message = "파일 구조를 읽을 수 없어요. 손상되지 않은 다른 파일을 선택해 주세요.",

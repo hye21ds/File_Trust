@@ -326,4 +326,4 @@ async function analyzeFile(file) {
     };
 }
 
-export { analyzeFile, MAX_SIZE };
+export { analyzeFile, MAX_SIZE, crc32 };
