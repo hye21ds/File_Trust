@@ -1,0 +1,15 @@
+{
+  "type": "developer verification, no human participants",
+  "version": "0.3.0-preview.1",
+  "buildSha256": "4f4ad8a6fd9eb0fe01b480e9271e7978c674148532db605c7fdbe0c96e3425c2",
+  "action": "select author, create copy, add GPS, recreate copy, recheck and save",
+  "originalSha256": "d6b6394c05046d2e93d64c37837ea390d4a04d0362ebf3b9a4b23a4433281af1",
+  "outputSha256": "326e22760b2e9584afaa1a4d9ffd8d52d35fa5478b2198ce76ae3e6b30a2f730",
+  "author_present": false,
+  "gps_present": false,
+  "pixels_equal": true,
+  "resolution": [
+    960,
+    600
+  ]
+}

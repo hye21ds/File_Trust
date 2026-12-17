@@ -1,0 +1,64 @@
+{
+  "type": "developer verification, no human participants",
+  "sample": "samples/field.jpg",
+  "action": "remove author only, recheck, download, reopen",
+  "runs": [
+    {
+      "version": "0.1.0",
+      "start": "2026-12-17T03:22:06.749Z",
+      "chrome": "158.0.8127.108",
+      "sha256": "c12030f8fabc7944bd78c2acdcf17008dc3aa6e08e7dc466e67344907de4d36e",
+      "network": 0,
+      "output": "f6353d46103356c2327e2d89e209be5fe0e94e3b2200aa7d763b7109029f5b57",
+      "reopened": {
+        "count": 6,
+        "author": false,
+        "gps": true
+      },
+      "end": "2026-12-17T03:22:08.778Z",
+      "Pillow": "13.0.0",
+      "author_removed": true,
+      "gps_unchanged": true,
+      "pixel_digest": "55a5eeb9fa6d85dd8bf5ded3a39cbe0751e9a2b1b29adb6bdc641939d7a0ada9",
+      "orientation_unchanged": true
+    },
+    {
+      "version": "0.2.0-preview.1",
+      "start": "2026-12-17T03:22:08.787Z",
+      "chrome": "158.0.8127.108",
+      "sha256": "3de5bfebc344cbd10f8290d7731fb142f429942a3e8d12a8bd19028286ff8061",
+      "network": 0,
+      "output": "f6353d46103356c2327e2d89e209be5fe0e94e3b2200aa7d763b7109029f5b57",
+      "reopened": {
+        "count": 6,
+        "author": false,
+        "gps": true
+      },
+      "end": "2026-12-17T03:22:09.785Z",
+      "Pillow": "13.0.0",
+      "author_removed": true,
+      "gps_unchanged": true,
+      "pixel_digest": "55a5eeb9fa6d85dd8bf5ded3a39cbe0751e9a2b1b29adb6bdc641939d7a0ada9",
+      "orientation_unchanged": true
+    },
+    {
+      "version": "0.3.0-preview.1",
+      "start": "2026-12-17T03:22:09.793Z",
+      "chrome": "158.0.8127.108",
+      "sha256": "4f4ad8a6fd9eb0fe01b480e9271e7978c674148532db605c7fdbe0c96e3425c2",
+      "network": 0,
+      "output": "f6353d46103356c2327e2d89e209be5fe0e94e3b2200aa7d763b7109029f5b57",
+      "reopened": {
+        "count": 6,
+        "author": false,
+        "gps": true
+      },
+      "end": "2026-12-17T03:22:10.723Z",
+      "Pillow": "13.0.0",
+      "author_removed": true,
+      "gps_unchanged": true,
+      "pixel_digest": "55a5eeb9fa6d85dd8bf5ded3a39cbe0751e9a2b1b29adb6bdc641939d7a0ada9",
+      "orientation_unchanged": true
+    }
+  ]
+}

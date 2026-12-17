@@ -8,6 +8,8 @@
 
 ![초기 화면](docs/evidence/screenshots/v0.3/01-home.png)
 
+같은 예제 사진에서 작성자만 지웠더니 세 버전 모두 위치가 남았습니다. [세 버전의 화면과 저장본 비교](docs/evidence/tests/three-versions/README.md)에서 이 결과와 GPS까지 선택한 경우를 확인할 수 있습니다.
+
 ## 바로 사용하기
 
 전달받은 FileTrust-v0.3.0-preview.1.html, 압축을 푼 시작하기.html 또는 직접 빌드한 dist/index.html을 Chrome에서 엽니다. 서버 설치 없이 실행됩니다. **사용자 평가에는 개인 파일을 쓰지 마세요.** 화면의 예제 사진, 예제 PNG와 예제 문서를 이용하세요.
