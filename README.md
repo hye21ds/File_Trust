@@ -1,6 +1,18 @@
 # FileTrust
 
-공유하기 전 사진과 PDF에 들어 있는 위치, 작성자, 프로그램 등의 메타데이터를 보고 선택한 항목을 지운 복사본을 만드는 한국어 도구입니다. 현재 버전은 **v0.1.0 · 첫 사용자 평가 준비** 단계입니다.
+공유하기 전 사진과 PDF에 들어 있는 위치, 작성자, 프로그램 등의 메타데이터를 보고 선택한 항목을 지운 복사본을 만드는 한국어 도구입니다. 이 페이지의 실행 방법은 기본 버전 v0.1.0에 해당합니다.
+
+**최신 기능은 [v0.3 미리보기](https://github.com/hye21ds/File_Trust/tree/preview/v0.3)에서 확인하세요.** 예제 사진의 작성자만 지우고 GPS가 남은 경우를 [세 버전의 비교 화면과 실행 기록](https://github.com/hye21ds/File_Trust/tree/e5eea60/docs/evidence/tests/three-versions)으로 확인할 수 있습니다.
+
+|버전|확인할 기능|개발 시험|
+|---|---|---|
+|[v0.1.0](https://github.com/hye21ds/File_Trust/tree/v0.1.0)|JPG와 PDF에서 선택한 정보 제거, 재검사|[결과](docs/evidence/tests/README.md)|
+|[v0.2 미리보기](https://github.com/hye21ds/File_Trust/tree/preview/v0.2)|원본과 복사본 비교, 정지 PNG, 예제 복원|[결과](https://github.com/hye21ds/File_Trust/tree/9297b64/docs/evidence/tests/v0.2)|
+|[v0.3 미리보기](https://github.com/hye21ds/File_Trust/tree/preview/v0.3)|GPS 추가 선택, 작은 화면 비교, 저장 파일 대조|[결과](https://github.com/hye21ds/File_Trust/tree/e5eea60/docs/evidence/tests/v0.3)|
+
+### 개발 기록과 평가 범위
+
+기존 브라우저 분석기를 인계받아 2026년 12월 17일에 이 저장소에서 기능을 구현하고 검증했습니다. [1차](https://github.com/hye21ds/File_Trust/blob/9297b64/docs/evidence/improvements/preview-plan.md)와 [2차](https://github.com/hye21ds/File_Trust/blob/71f4d95/docs/evidence/improvements/round2.md)의 설계 검토에는 같은 테스트 코드 50개로 만든 모의 자료를 사용했습니다. 설문 파일의 날짜와 시각은 가상 값입니다. 실제 개발 순서는 Git 이력과 빌드별 검증 기록을 기준으로 확인할 수 있습니다. 실제 참여자 평가와 그에 따른 사용성 변화는 아직 확인하지 않았습니다.
 
 ![초기 화면](docs/evidence/screenshots/v0.1/01-home.png)
 
@@ -61,7 +73,7 @@ $env:FT_PYTHON = (Resolve-Path .\.venv\Scripts\python.exe).Path
 - src/는 React 화면, Worker, 형식 검사와 JPEG·PDF 제거 로직입니다. [구조](docs/architecture/architecture.md)와 [개인정보 설계](docs/architecture/privacy_design.md)를 참조하세요.
 - samples/는 가상 예제, tests/는 Vitest·Playwright·pytest 검사, tools/는 운영과 빌드 보조 도구입니다.
 - docs/templates/는 운영 양식, docs/evidence/는 실행 증빙, docs/report/는 [보고서 초안](docs/report/report_draft.md)과 [증빙 연결표](docs/report/report_evidence_map.md)입니다.
-- v0.1.0은 기존 FileTrust의 브라우저 검사 기능을 재사용하고 선택 제거와 평가 모드를 추가했습니다. v0.2와 v0.3은 실제 두 차례 평가 자료를 받아 결정할 계획입니다. [변경 이력](CHANGELOG.md)
+- v0.1.0은 기존 FileTrust의 브라우저 검사 기능을 재사용하고 선택 제거와 평가 모드를 추가했습니다. v0.2와 v0.3은 별도 브랜치의 미리보기입니다. [미리보기 변경 이력](https://github.com/hye21ds/File_Trust/blob/preview/v0.3/CHANGELOG.md)
 
 ## 문제 해결
 
