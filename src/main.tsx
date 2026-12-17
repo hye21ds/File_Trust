@@ -19,6 +19,7 @@ import {
   Info,
 } from "lucide-react";
 import { Evaluation } from "./Evaluation";
+import { SavedCopy } from "./SavedCopy";
 import { Art } from "./Art";
 import { run } from "./client";
 import { download, read, store, start, update, type Session } from "./session";
@@ -100,6 +101,7 @@ function App() {
   const [drag, setDrag] = useState(false);
   const [checked, recheck] = useState(false);
   const [saved, save] = useState(false);
+  const [requestId, nextRequest] = useState(0);
   const [large, zoom] = useState(false);
   const [stem, rename] = useState("");
   const [hide, setHide] = useState(false);
@@ -298,6 +300,26 @@ function App() {
     if (ids.length) mark({}, 3);
     else if (session) mark({ done: session.done.map((v, i) => i < 3 && v) });
   }
+  function editSelection(withLocation = false) {
+    setAfter(undefined);
+    setCopy(undefined);
+    recheck(false);
+    save(false);
+    fail("");
+    if (withLocation && scan) {
+      const location = scan.items
+        .filter((item) => item.kind === "location")
+        .map((item) => item.id);
+      select([...new Set([...selected, ...location])]);
+    }
+    if (session)
+      mark({
+        done: session.done.map((v, i) => i < 4 && v),
+        removal: null,
+        recheck: null,
+        opened: false,
+      });
+  }
   const evaluationLocked = session && !done?.[2];
   const headline = busy
     ? "파일 " + busy + " 중…"
@@ -487,8 +509,8 @@ function App() {
                   ? checked
                     ? "복사본을 다시 읽어 결과가 일치하는지 확인했어요."
                     : session && !done?.[5]
-                      ? "두 열을 비교한 뒤 ‘전후 비교를 확인했어요’를 누르면 재검사할 수 있어요."
-                      : "복사본 열에서 남은 값을 확인한 뒤 아래에서 재검사하세요."
+                      ? "원본과 복사본을 비교하고 ‘전후 비교를 확인했어요’를 누르면 재검사할 수 있어요."
+                      : "복사본에 남은 값을 확인한 뒤 아래에서 재검사하세요."
                   : scan.format === "PDF"
                     ? "문서에 딸린 정보예요. 위험도별로 접거나 펼칠 수 있어요."
                     : "사진의 촬영 기록(EXIF)과 부가 정보예요. 위험도별로 접거나 펼칠 수 있어요."}
@@ -533,6 +555,9 @@ function App() {
                   after={after}
                   hide={hide}
                   setHide={setHide}
+                  reviewLocation={
+                    session?.done[7] ? undefined : () => editSelection(true)
+                  }
                 />
               ) : (
                 <Picker
@@ -584,23 +609,7 @@ function App() {
                 ) : (
                   <>
                     {!session?.done[7] && (
-                      <button
-                        className="text"
-                        onClick={() => {
-                          setAfter(undefined);
-                          setCopy(undefined);
-                          recheck(false);
-                          save(false);
-                          fail("");
-                          if (session)
-                            mark({
-                              done: session.done.map((v, i) => i < 4 && v),
-                              removal: null,
-                              recheck: null,
-                              opened: false,
-                            });
-                        }}
-                      >
+                      <button className="text" onClick={() => editSelection()}>
                         선택 변경
                       </button>
                     )}
@@ -623,6 +632,7 @@ function App() {
                         disabled={!filename}
                         onClick={() => {
                           download(copy!, filename);
+                          nextRequest((n) => n + 1);
                           save(true);
                           record("복사본 다운로드 요청");
                         }}
@@ -635,12 +645,13 @@ function App() {
                 )}
               </div>
             )}
-            {saved && (
-              <p role="status" className="downloadNote">
-                다운로드를 요청했어요. 브라우저의 다운로드 목록(Windows에서
-                Ctrl+J)에서 <bdi>{filename}</bdi>을 확인하세요. 파일이 없으면
-                다운로드 버튼을 다시 누르세요.
-              </p>
+            {saved && copy && (
+              <SavedCopy
+                key={requestId}
+                copy={copy}
+                name={filename}
+                evaluation={!!session}
+              />
             )}
           </section>
         )}

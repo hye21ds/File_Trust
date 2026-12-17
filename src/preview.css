@@ -309,3 +309,118 @@ footer {
     position: static;
   }
 }
+.finding .reviewLocation {
+  margin-top: 10px;
+  font-size: 14px;
+}
+.downloadNote h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+.devices {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.devices button {
+  font-size: 14px;
+  min-height: 40px;
+}
+.devices button[aria-pressed="true"],
+.devices button[aria-pressed="true"]:hover:enabled {
+  color: white;
+  background: #135d76;
+  border-color: #135d76;
+}
+.savedName {
+  display: block;
+  overflow-wrap: anywhere;
+  padding: 10px 12px;
+  background: white;
+  border-radius: 8px;
+  font-weight: 600;
+}
+.downloadNote small {
+  display: block;
+  margin-top: 14px;
+  line-height: 1.6;
+}
+.downloadNote .matchResult {
+  font-weight: 600;
+  color: #8e3817;
+}
+.downloadNote .matchResult.match {
+  color: #076255;
+}
+.matchResult:empty,
+.sideLabel {
+  display: none;
+}
+@media (max-width: 600px) {
+  .compare,
+  .compare tbody,
+  .compare tr,
+  .compare tr > * {
+    display: block;
+  }
+  .compare thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .compare tr > *:first-child {
+    width: 100%;
+  }
+  .compare tbody tr {
+    margin: 10px 0;
+    border: 1px solid #d9e4ec;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .compare tbody tr > * {
+    padding: 12px;
+  }
+  .compare tbody tr > th {
+    background: #f4f7fb;
+  }
+  .compare tbody tr > td:last-child {
+    border-bottom: 0;
+  }
+  .compare .badge {
+    display: inline-block;
+    margin: 0 8px 0 0;
+  }
+  .sideLabel {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #455e75;
+    margin-bottom: 6px;
+  }
+  td:last-child .sideLabel {
+    color: #00675e;
+  }
+  .compare bdi {
+    overflow-wrap: anywhere;
+  }
+  .compare .kept {
+    display: inline-block;
+    margin-right: 8px;
+  }
+  .finding {
+    align-items: flex-start;
+  }
+  .finding > svg {
+    flex-shrink: 0;
+  }
+  .finding > div {
+    min-width: 0;
+  }
+  .reviewLocation {
+    white-space: normal;
+    max-width: 100%;
+  }
+}

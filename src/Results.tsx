@@ -134,16 +134,19 @@ export function Compare({
   after,
   hide,
   setHide,
+  reviewLocation,
 }: {
   original: Scan;
   after: Scan;
   hide: boolean;
   setHide: (v: boolean) => void;
+  reviewLocation?: () => void;
 }) {
   const [filter, setFilter] = useState("전체");
   const retained = new Map(after.items.map((i) => [i.id, i.value]));
   const removed = original.items.filter((i) => !retained.has(i.id));
   const high = after.items.filter((i) => rank(i) === 0).length;
+  const hadLocation = original.items.some((item) => item.kind === "location");
   const filters: Record<string, Item[]> = {
     전체: original.items,
     제거됨: removed,
@@ -162,13 +165,20 @@ export function Compare({
           </b>
           <span>
             {high
-              ? "위치 정보가 남아 있어요. 공유하기 전에 다시 확인하세요."
-              : after.items.length
-                ? "유지됨을 눌러 남은 " +
-                  after.items.length +
-                  "개를 확인하세요."
-                : "검사 범위에 남은 항목이 없어요. 파일 내용은 직접 확인하세요."}
+              ? "GPS 위치가 남아 있어요. 촬영 장소를 공유할지 확인하세요."
+              : hadLocation
+                ? "복사본에서 GPS 위치 기록을 제거했어요. 다른 정보는 아래 표에서 확인하세요."
+                : after.items.length
+                  ? "유지됨을 눌러 남은 " +
+                    after.items.length +
+                    "개를 확인하세요."
+                  : "검사 범위에 남은 항목이 없어요. 파일 내용은 직접 확인하세요."}
           </span>
+          {high > 0 && reviewLocation && (
+            <button className="outline reviewLocation" onClick={reviewLocation}>
+              GPS도 제거 대상으로 선택
+            </button>
+          )}
         </div>
       </div>
       <div className="row spread comparisonTools">
@@ -213,9 +223,15 @@ export function Compare({
                   {i.label}
                 </th>
                 <td>
+                  <span className="sideLabel" aria-hidden="true">
+                    원본
+                  </span>
                   <bdi>{hide ? "••••" : i.value}</bdi>
                 </td>
                 <td>
+                  <span className="sideLabel" aria-hidden="true">
+                    복사본
+                  </span>
                   {kept ? (
                     <>
                       <span className="kept">유지됨</span>
