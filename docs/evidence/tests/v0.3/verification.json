@@ -1,0 +1,156 @@
+{
+  "version": "0.3.0-preview.1",
+  "started": "2026-12-17T03:14:06.126Z",
+  "environment": [
+    "win32",
+    "10.0.19045",
+    "v24.24.0",
+    "158.0.8127.108"
+  ],
+  "issue": null,
+  "feedback": null,
+  "simulatedDesignCases": "R01-R04",
+  "runs": [
+    {
+      "label": "Python",
+      "started": "2026-12-17T03:14:06.190Z",
+      "ended": "2026-12-17T03:14:06.210Z",
+      "success": true,
+      "exit": 0,
+      "summary": [
+        "Python 3.13.17"
+      ]
+    },
+    {
+      "label": "unit and integration",
+      "started": "2026-12-17T03:14:06.210Z",
+      "ended": "2026-12-17T03:14:06.846Z",
+      "success": true,
+      "exit": 0,
+      "summary": [
+        "Tests  29 passed (29)"
+      ]
+    },
+    {
+      "label": "mock form build",
+      "started": "2026-12-17T03:14:06.846Z",
+      "ended": "2026-12-17T03:14:07.573Z",
+      "success": true,
+      "exit": 0,
+      "summary": [
+        "✓ built in 195ms"
+      ]
+    },
+    {
+      "label": "survey navigation intercepted locally",
+      "started": "2026-12-17T03:14:07.574Z",
+      "ended": "2026-12-17T03:14:10.542Z",
+      "success": true,
+      "exit": 0,
+      "summary": [
+        "ok 1 tests\\browser.spec.ts:160:1 › consent, missions, export, survey configuration, erase (1.9s)",
+        "1 passed (2.5s)"
+      ]
+    },
+    {
+      "label": "offline build without survey",
+      "started": "2026-12-17T03:14:10.542Z",
+      "ended": "2026-12-17T03:14:11.301Z",
+      "success": true,
+      "exit": 0,
+      "summary": [
+        "✓ built in 199ms"
+      ]
+    },
+    {
+      "label": "offline browser and download",
+      "started": "2026-12-17T03:14:11.336Z",
+      "ended": "2026-12-17T03:14:24.888Z",
+      "success": true,
+      "exit": 0,
+      "summary": [
+        "ok 10 tests\\browser.spec.ts:307:1 › R01 R02 mark GPS for review and keep the first choice on mobile (980ms)",
+        "ok 11 tests\\browser.spec.ts:336:1 › R03 R04 verify the downloaded copy locally, reject same length edits and reset on retry (1.1s)",
+        "11 passed (13.1s)"
+      ]
+    },
+    {
+      "label": "independent download verification",
+      "started": "2026-12-17T03:14:24.888Z",
+      "ended": "2026-12-17T03:14:25.336Z",
+      "success": true,
+      "exit": 0,
+      "summary": [
+        "3 passed in 0.13s"
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "docs/evidence/screenshots/v0.3/01-home.png",
+      "sha256": "032d8e53878c188fd21780399a67108c5f3329487ded3b9c1c47283a423f99a1"
+    },
+    {
+      "path": "docs/evidence/screenshots/v0.3/02-file-focus.png",
+      "sha256": "c43a5df39c3843bc1042ea5712050834ba5f725993e3be0589f21a138c00fa74"
+    },
+    {
+      "path": "docs/evidence/screenshots/v0.3/03-progress.png",
+      "sha256": "879eb1e41de85e977be64d0c56cdeb4cc0c30b15080f6c265cb5fec0ea312ffc"
+    },
+    {
+      "path": "docs/evidence/screenshots/v0.3/04-result.png",
+      "sha256": "a317a03ddde867357dd916f9426dffcd627268fa1af07ee77b6d26ebcf9b83c5"
+    },
+    {
+      "path": "docs/evidence/screenshots/v0.3/05-select.png",
+      "sha256": "db1612037ee8177db771dc0a9dcd1c901eae78bed75ed16f8d5d3b41bbfde4ae"
+    },
+    {
+      "path": "docs/evidence/screenshots/v0.3/06-compare.png",
+      "sha256": "70d9fbba468e7f99eb792bb865363b9ee97049cce5cd37bb4df09509a232fa0a"
+    },
+    {
+      "path": "docs/evidence/screenshots/v0.3/07-recheck.png",
+      "sha256": "9a0c5f3d7faca115ffbffc6d3f233ee7aaddec116b6f92799a50b38d912bb570"
+    },
+    {
+      "path": "docs/evidence/screenshots/v0.3/08-download.png",
+      "sha256": "af7b698e882c833df9f2424c8d4bb22e995950e93509cdb400fb8c3d1672aa2e"
+    },
+    {
+      "path": "docs/evidence/screenshots/v0.3/09-error.png",
+      "sha256": "5007ddf3739079047b880022dbff0c4aeb16093f3356654c7481dc2f86bc8d43"
+    },
+    {
+      "path": "docs/evidence/screenshots/v0.3/10-mobile.png",
+      "sha256": "97778b49e65db1c4dd51d889e2522e5cfdd748506e8f6456322705138041b3ec"
+    },
+    {
+      "path": "docs/evidence/screenshots/v0.3/11-pdf-mobile.png",
+      "sha256": "d29fddf105a7e0c5799e1a119e305064ae91f4bee4d712007b470ae813eed324"
+    },
+    {
+      "path": "docs/evidence/screenshots/v0.3/12-retained-risk.png",
+      "sha256": "9a5b4ac946dd87e90a5f999acb7a097e175b589741a15d19d90a67d55643c7ea"
+    },
+    {
+      "path": "docs/evidence/screenshots/v0.3/13-png-resume.png",
+      "sha256": "d3b76667b2a93041bedb5ae34ceaa38216e3c2389ac8e57abb00a28960832afd"
+    },
+    {
+      "path": "docs/evidence/screenshots/v0.3/14-large-text.png",
+      "sha256": "b6944fc2b675de5132f12d6ddd5bfbf8118fdb9ed4c0a1371c54467410c11821"
+    },
+    {
+      "path": "docs/evidence/screenshots/v0.3/15-mobile-gps.png",
+      "sha256": "8e7f7af4a45f3ee557cfb005f24ad013b3e8ccc85c651c9ea228f33e05e07160"
+    },
+    {
+      "path": "docs/evidence/screenshots/v0.3/16-copy-check.png",
+      "sha256": "07caef04f8773a20291f8f8cfc3b20a4fb3d7c954dd5c04dcb505384316d7974"
+    }
+  ],
+  "buildSha256": "4f4ad8a6fd9eb0fe01b480e9271e7978c674148532db605c7fdbe0c96e3425c2",
+  "finished": "2026-12-17T03:14:25.340Z"
+}

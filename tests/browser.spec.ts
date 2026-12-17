@@ -14,7 +14,7 @@ const shot = async (page: Page, name: string) => {
       return y;
     });
     await page.screenshot({
-      path: "docs/evidence/screenshots/v0.2/" + name + ".png",
+      path: "docs/evidence/screenshots/v0.3/" + name + ".png",
       fullPage: true,
     });
     await page.evaluate((y) => scrollTo(0, y), oldY);
@@ -36,12 +36,12 @@ test("keyboard upload, GPS only, download, new inspection, no network or private
   });
   page.on("console", (msg) => logs.push(msg.text()));
   await shot(page, "01-home");
+  const chooser = page.waitForEvent("filechooser");
   for (let i = 0; i < 4; i++) await page.keyboard.press("Tab");
   await expect(button(page, "파일 선택")).toBeFocused();
-  const chooser = page.waitForEvent("filechooser");
+  await shot(page, "02-file-focus");
   await page.keyboard.press("Enter");
   const file = await chooser;
-  await shot(page, "02-file-focus");
   await file.setFiles("samples/field.jpg");
   await expect(page.getByText("GPS 위치", { exact: true })).toBeVisible();
   await shot(page, "04-result");
@@ -72,7 +72,7 @@ test("keyboard upload, GPS only, download, new inspection, no network or private
   await expect(page.getByText("JPEG · 제거 성공")).toBeVisible();
   const data = await page.evaluate(() => JSON.stringify(sessionStorage));
   expect(data).not.toMatch(
-    /field|partial|example.com|FT-|Demo|gps|ft02-session/i,
+    /field|partial|example.com|FT-|Demo|gps|ft03-session/i,
   );
   expect(logs.join("")).not.toMatch(/field|partial|example.com|Demo Camera/i);
   expect(requests).toEqual([]);
@@ -199,7 +199,7 @@ test("consent, missions, export, survey configuration, erase", async ({
   await button(page, "평가 기록 지우고 종료").click();
   await expect(button(page, "평가 시작")).toBeVisible();
   expect(
-    await page.evaluate(() => sessionStorage.getItem("ft02-session")),
+    await page.evaluate(() => sessionStorage.getItem("ft03-session")),
   ).toBeNull();
 });
 
@@ -270,15 +270,15 @@ test("M03 M04 restore only the sample and invalidate stale stages", async ({
   await expect(button(page, "복사본 만들기")).toBeDisabled();
   const state = await page.evaluate(() => JSON.stringify(sessionStorage));
   expect(state).not.toMatch(/badge|GPS|example.com|demo|김테스트/i);
-  const session = JSON.parse(JSON.parse(state)["ft02-session"]);
-  expect(session.version).toBe("0.2.0-preview.1");
+  const session = JSON.parse(JSON.parse(state)["ft03-session"]);
+  expect(session.version).toBe("0.3.0-preview.1");
   expect(session.done.slice(3)).toEqual(Array(5).fill(false));
   expect(session.removal).toBeNull();
   await button(page, "평가 종료").click();
   await button(page, "평가 기록 지우고 종료").click();
   await expect(button(page, "평가 시작")).toBeVisible();
   expect(
-    await page.evaluate(() => sessionStorage.getItem("ft02-checkpoint")),
+    await page.evaluate(() => sessionStorage.getItem("ft03-checkpoint")),
   ).toBeNull();
 });
 
@@ -303,4 +303,83 @@ test("M06 large text and pinned action on a narrow screen", async ({
   await expect(page.getByText(/복사본 0개/)).toBeVisible();
   await fits();
   await shot(page, "14-large-text");
+});
+test("R01 R02 mark GPS for review and keep the first choice on mobile", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await button(page, "큰 글자").click();
+  await button(page, "예제 사진").click();
+  await page.getByRole("checkbox", { name: "작성자" }).check();
+  await button(page, "복사본 만들기").click();
+  await expect(page.getByText(/GPS 위치가 남아/)).toBeVisible();
+  await expect(page.locator("tbody .sideLabel").first()).toBeVisible();
+  await expect(page.locator("tbody .sideLabel")).toHaveCount(14);
+  await button(page, "값 가리기").click();
+  await expect(page.locator("tbody bdi").first()).toHaveText("••••");
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
+  await shot(page, "15-mobile-gps");
+  await button(page, "GPS도 제거 대상으로 선택").click();
+  for (const name of ["GPS 위치", "작성자"])
+    await expect(page.getByRole("checkbox", { name })).toBeChecked();
+  await expect(button(page, "복사본 다운로드")).toHaveCount(0);
+  await button(page, "복사본 만들기").click();
+  await expect(page.getByText(/GPS 위치 기록을 제거/)).toBeVisible();
+  await button(page, "복사본 재검사").click();
+  await expect(page.getByText(/선택한 2개가/)).toBeVisible();
+  await expect(button(page, "GPS도 제거 대상으로 선택")).toHaveCount(0);
+});
+test("R03 R04 verify the downloaded copy locally, reject same length edits and reset on retry", async ({
+  page,
+}) => {
+  const outbound: string[] = [];
+  page.on("request", (r) => {
+    if (/^https?:/.test(r.url())) outbound.push(r.method());
+  });
+  await button(page, "예제 사진").click();
+  await page.getByRole("checkbox", { name: "작성자" }).check();
+  await button(page, "복사본 만들기").click();
+  await button(page, "복사본 재검사").click();
+  const event = page.waitForEvent("download");
+  await button(page, "복사본 다운로드").click();
+  const bytes = readFileSync(await (await event).path());
+  await button(page, "안드로이드").click();
+  await expect(page.getByText(/파일 관리 앱/)).toBeVisible();
+  await button(page, "아이폰·아이패드").click();
+  await expect(page.getByText(/파일 앱의 최근/)).toBeVisible();
+  const pick = async (buffer: Buffer) =>
+    page
+      .locator(".downloadNote input")
+      .setInputFiles({
+        name: "renamed-private.jpg",
+        mimeType: "image/jpeg",
+        buffer,
+      });
+  const different = Buffer.from(bytes);
+  different[different.length - 1] ^= 1;
+  await pick(different);
+  await expect(page.getByText(/파일 내용이 달라요/)).toBeVisible();
+  await pick(bytes);
+  await expect(page.getByText(/파일 내용이 일치해요/)).toBeVisible();
+  await shot(page, "16-copy-check");
+  await page.setViewportSize({ width: 360, height: 760 });
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
+  await button(page, "복사본 다운로드").click();
+  await expect(page.getByText(/파일 내용이 일치해요/)).toHaveCount(0);
+  await pick(bytes.subarray(0, 5));
+  await expect(page.getByText(/파일 내용이 달라요/)).toBeVisible();
+  await button(page, "선택 변경").click();
+  await expect(page.locator(".downloadNote")).toHaveCount(0);
+  expect(
+    await page.evaluate(() => JSON.stringify(sessionStorage)),
+  ).not.toContain("renamed-private");
+  expect(outbound).toEqual([]);
 });
