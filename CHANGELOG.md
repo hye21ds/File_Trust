@@ -1,5 +1,11 @@
 # 변경 이력
 
+## v0.3.0-preview.1 · 2026-12-17
+- [2차 모의 응답 50건](docs/evidence/improvements/round2.md)을 검토했다. 실제 참여자 평가와 구분한다.
+- R01과 R02에서 GPS 추가 선택과 작은 화면의 항목별 비교를 구현했다.
+- R03과 R04에서 기기별 안내와 저장 파일 대조를 추가했다. 이전 버전과 탭 기록을 분리했다.
+- [기술 검증](docs/evidence/tests/v0.3/README.md) · [배포 파일 확인](docs/evidence/releases/v0.3.0-preview.1.md)
+
 ## v0.2.0-preview.1 · 2026-12-17
 - [모의 응답 50건의 결정표](docs/evidence/improvements/preview-plan.md)로 설계한 별도 브랜치다. 실제 학생 평가 결과는 아직 없다.
 - M01~M05에서 원본과 복사본의 값 비교, 남은 고위험 필터, 이름 변경, 저장 안내, 동의한 예제 복원과 공용 기기 안내를 추가했다.

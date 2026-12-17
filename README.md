@@ -1,16 +1,16 @@
 # FileTrust
 
-공유하기 전 사진과 PDF에 들어 있는 위치, 작성자, 프로그램 등의 메타데이터를 보고 선택한 항목을 지운 복사본을 만드는 한국어 도구입니다. 이 브랜치는 **v0.2.0-preview.1**입니다. 모의 응답 50건을 분석해 만든 기능 미리보기입니다. 실제 학생 평가와 정식 배포는 아직 진행하지 않았습니다.
+공유하기 전 사진과 PDF에 들어 있는 위치, 작성자, 프로그램 등의 메타데이터를 보고 선택한 항목을 지운 복사본을 만드는 한국어 도구입니다. 이 브랜치는 **v0.3.0-preview.1**입니다. 1차와 2차 모의 응답 각 50건을 분석해 만든 기능 미리보기입니다. 실제 학생 평가와 정식 배포는 아직 진행하지 않았습니다.
 
-[4쪽 분석 보고서](docs/report/preview-analysis.pdf) · [모의 자료 분석과 결정표](docs/evidence/improvements/preview-plan.md) · [기술 검증 및 화면 비교](docs/evidence/tests/v0.2/README.md) · [실행 파일 해시](docs/evidence/releases/v0.2.0-preview.1.md)
+[2차 분석 보고서](docs/report/round2-analysis.pdf) · [모의 자료 분석과 결정표](docs/evidence/improvements/round2.md) · [기술 검증 및 화면 비교](docs/evidence/tests/v0.3/README.md) · [실행 파일 해시](docs/evidence/releases/v0.3.0-preview.1.md)
 
-원본과 복사본의 정보를 나란히 비교하고 남은 위치를 확인할 수 있습니다. 큰 글자, 위험별 접기, 복사본 이름 변경, 예제 작업 이어하기와 정지 PNG 검사를 추가했습니다.
+복사본에 GPS가 남았을 때 기존 선택을 유지한 채 GPS를 추가로 선택할 수 있습니다. 좁은 화면에서는 원본과 복사본이 항목별로 표시됩니다. 다운로드 뒤 기기별 안내에서 **저장한 파일 확인**을 눌러 보세요. 직접 선택한 파일의 전체 내용을 현재 복사본과 기기 안에서 대조합니다. 파일 일치 여부와 남아 있는 개인정보는 따로 확인하세요.
 
-![초기 화면](docs/evidence/screenshots/v0.2/01-home.png)
+![초기 화면](docs/evidence/screenshots/v0.3/01-home.png)
 
 ## 바로 사용하기
 
-전달받은 FileTrust-v0.2.0-preview.1.html, 압축을 푼 시작하기.html 또는 직접 빌드한 dist/index.html을 Chrome에서 엽니다. 서버 설치 없이 실행됩니다. **사용자 평가에는 개인 파일을 쓰지 마세요.** 화면의 예제 사진, 예제 PNG와 예제 문서를 이용하세요.
+전달받은 FileTrust-v0.3.0-preview.1.html, 압축을 푼 시작하기.html 또는 직접 빌드한 dist/index.html을 Chrome에서 엽니다. 서버 설치 없이 실행됩니다. **사용자 평가에는 개인 파일을 쓰지 마세요.** 화면의 예제 사진, 예제 PNG와 예제 문서를 이용하세요.
 
 - 일반 검사에서는 파일 선택 또는 끌어다 놓기 → 위험도와 근거 확인 → 항목 선택 → 복사본 만들기 → 비교 → 재검사 → 다운로드 순으로 진행합니다. 원본에 쓰지 않습니다.
 - JPG/JPEG, 정지 PNG, PDF 중 한 개씩 최대 25 MiB까지 처리합니다. 사진 4천만 화소, 문서 1,000쪽 이내입니다. 정밀 위치는 높음, 작성자·기기 등은 중간, 기술 정보는 낮음으로 표시하는 프로젝트 기준입니다.
@@ -22,7 +22,7 @@
 Node.js 24와 npm, Git, 브라우저 시험용 Chrome을 권장합니다. GitHub 소스에는 빌드 결과가 포함되지 않습니다. PowerShell에서 아래 명령을 사용합니다.
 
 ~~~powershell
-git clone --branch preview/v0.2 https://github.com/hye21ds/File_Trust.git
+git clone --branch preview/v0.3 https://github.com/hye21ds/File_Trust.git
 Set-Location File_Trust
 .\run.ps1 install
 .\run.ps1 dev
@@ -50,7 +50,7 @@ $env:FT_PYTHON = (Resolve-Path .\.venv\Scripts\python.exe).Path
 .\run.ps1 evidence
 ~~~
 
-증빙 명령은 독립 파서로 실제 다운로드까지 검사합니다. 수동으로는 e2e 직후 .\.venv\Scripts\python.exe -m pytest -q tests/verify_downloads.py 를 실행합니다. 가상 파일 재생성은 같은 Python으로 tools/fixtures.py와 tools/png_fixture.py를 차례로 실행합니다. [검증 기록](docs/evidence/tests/v0.2/README.md)과 [정답표](samples/answer_key.md)를 참고하세요.
+증빙 명령은 독립 파서로 실제 다운로드까지 검사합니다. 수동으로는 e2e 직후 .\.venv\Scripts\python.exe -m pytest -q tests/verify_downloads.py 를 실행합니다. 가상 파일 재생성은 같은 Python으로 tools/fixtures.py와 tools/png_fixture.py를 차례로 실행합니다. [검증 기록](docs/evidence/tests/v0.3/README.md)과 [정답표](samples/answer_key.md)를 참고하세요.
 
 ## 학생 평가와 설문 연결
 
